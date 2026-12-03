@@ -1,5 +1,5 @@
-export type ViewMode = "whole" | "modes" | "both";
-export type AttributeMode = "extension" | "thought" | "both";
+export type ViewMode = "whole" | "modes";
+export type AttributeMode = "extension" | "thought";
 
 export type ModeDatum = {
     id: string;

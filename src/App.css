@@ -189,25 +189,21 @@ button:focus-visible {
   cursor: pointer;
 }
 
-input[type="checkbox"] {
-  accent-color: var(--accent);
+.control-group+.control-group {
+  border-left: 1px solid var(--border);
+  padding-left: 28px;
 }
 
-.scene-label {
-  padding: 5px 10px;
-
-  border: 1px solid var(--border);
-  border-radius: 2px;
-
-  background: rgba(5, 8, 22, 0.9);
-
-  color: var(--accent);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-  pointer-events: none;
+.control-panel {
+  gap: 28px;
+  padding: 20px 24px;
 }
+
+.button-row button {
+  min-width: 80px;
+}
+
+
 
 /* Smaller screens */
 
@@ -239,8 +235,4 @@ input[type="checkbox"] {
     padding: 28px;
   }
 
-  .info-panel {
-    background: red !important;
-    border: 5px solid yellow !important;
-  }
 }

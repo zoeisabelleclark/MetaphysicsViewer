@@ -1,7 +1,6 @@
 
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import type {
     AttributeMode,
@@ -11,7 +10,6 @@ import type {
 type Props = {
     viewMode: ViewMode;
     attributeMode: AttributeMode;
-    showLabels: boolean;
 };
 
 const RADIUS = 1.35;
@@ -22,7 +20,6 @@ const MODE_WIDTH = 0.065;
 export function SubstanceSphere({
     viewMode,
     attributeMode,
-    showLabels,
 }: Props) {
     const differentiation = useRef(
         viewMode === "whole" ? 0 : 1
@@ -136,9 +133,7 @@ export function SubstanceSphere({
     const colour =
         attributeMode === "thought"
             ? "#b3a2ff"
-            : attributeMode === "extension"
-                ? "#55c8ff"
-                : "#82c9ff";
+            : "#55c8ff";
 
     return (
         <group>
@@ -163,16 +158,6 @@ export function SubstanceSphere({
                     depthWrite={false}
                 />
             </mesh>
-
-            {showLabels && (
-                <Html position={[0, 1.95, 0]} center>
-                    <div className="scene-label">
-                        {viewMode === "whole"
-                            ? "Substance — God or Nature"
-                            : "Substance expressed through modes"}
-                    </div>
-                </Html>
-            )}
         </group>
     );
 }
