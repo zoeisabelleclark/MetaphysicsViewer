@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./app.css";
+import "./App.css";
 import { SceneCanvas } from "./scene/SceneCanvas";
 import { ControlPanel } from "./components/ControlPanel";
 import { InfoPanel } from "./components/InfoPanel";
