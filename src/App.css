@@ -1,0 +1,97 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: #050816;
+  color: white;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.app-shell {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.canvas-wrap {
+  width: 100%;
+  height: 100%;
+}
+
+.panel {
+  position: absolute;
+  z-index: 10;
+  background: rgba(8, 12, 28, 0.75);
+  border: 1px solid rgba(120, 170, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.control-panel {
+  top: 20px;
+  left: 20px;
+  width: 280px;
+}
+
+.info-panel {
+  right: 20px;
+  top: 20px;
+  width: 340px;
+}
+
+.control-group {
+  margin-bottom: 16px;
+}
+
+.button-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+button {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+button.active {
+  border-color: #6fc1ff;
+  box-shadow: 0 0 0 1px #6fc1ff inset;
+}
+
+.checkbox-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.scene-label {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  white-space: nowrap;
+}
+
+.qa-block h4 {
+  margin-bottom: 6px;
+}
+
+.qa-block p {
+  margin-top: 0;
+  opacity: 0.9;
+  line-height: 1.45;
+}
