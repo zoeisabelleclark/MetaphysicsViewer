@@ -4,14 +4,10 @@ import "./App.css";
 import { SceneCanvas } from "./scene/SceneCanvas";
 import { ControlPanel } from "./components/ControlPanel";
 import { InfoPanel } from "./components/InfoPanel";
-import type {
-  AttributeMode,
-  ViewMode,
-} from "./types/metaphysics";
+import type { AttributeMode } from "./types/metaphysics";
 
 export default function App() {
-  const [viewMode, setViewMode] =
-    useState<ViewMode>("whole");
+  const [differentiation, setDifferentiation] = useState(0);
 
   const [attributeMode, setAttributeMode] =
     useState<AttributeMode>("extension");
@@ -19,8 +15,8 @@ export default function App() {
   return (
     <div className="app-shell">
       <ControlPanel
-        viewMode={viewMode}
-        setViewMode={setViewMode}
+        differentiation={differentiation}
+        setDifferentiation={setDifferentiation}
         attributeMode={attributeMode}
         setAttributeMode={setAttributeMode}
       />
@@ -28,7 +24,7 @@ export default function App() {
       <InfoPanel />
 
       <SceneCanvas
-        viewMode={viewMode}
+        differentiation={differentiation}
         attributeMode={attributeMode}
       />
     </div>

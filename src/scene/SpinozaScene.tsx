@@ -1,23 +1,21 @@
 
 import { SubstanceSphere } from "./SubstanceSphere";
-import type {
-    AttributeMode,
-    ViewMode,
-} from "../types/metaphysics";
+import type { AttributeMode } from "../types/metaphysics";
 
 type Props = {
-    viewMode: ViewMode;
+    differentiation: number;
     attributeMode: AttributeMode;
 };
 
 export function SpinozaScene({
-    viewMode,
+    differentiation,
     attributeMode,
 }: Props) {
     return (
         <SubstanceSphere
-            viewMode={viewMode}
+            differentiation={differentiation}
             attributeMode={attributeMode}
         />
     );
 }
+
