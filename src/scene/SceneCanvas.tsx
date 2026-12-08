@@ -2,27 +2,24 @@
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Stars } from "@react-three/drei";
 import { SpinozaScene } from "./SpinozaScene";
-import type {
-    AttributeMode,
-    ViewMode,
-} from "../types/metaphysics";
+import type { AttributeMode } from "../types/metaphysics";
 
 type Props = {
-    viewMode: ViewMode;
+    differentiation: number;
     attributeMode: AttributeMode;
 };
 
 export function SceneCanvas({
-    viewMode,
+    differentiation,
     attributeMode,
 }: Props) {
     return (
         <div className="canvas-wrap">
-            <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
+            <Canvas
+                camera={{ position: [0, 0, 5], fov: 45 }}
+                dpr={[1, 2]}
+            >
                 <color attach="background" args={["#050816"]} />
-
-                <ambientLight intensity={0.6} />
-                <pointLight position={[5, 5, 5]} intensity={1.3} />
 
                 <Stars
                     radius={70}
@@ -33,11 +30,17 @@ export function SceneCanvas({
                 />
 
                 <SpinozaScene
-                    viewMode={viewMode}
+                    differentiation={differentiation}
                     attributeMode={attributeMode}
                 />
 
-                <OrbitControls enablePan={false} />
+                <OrbitControls
+                    enablePan={false}
+                    enableDamping
+                    dampingFactor={0.08}
+                    minDistance={2.5}
+                    maxDistance={12}
+                />
             </Canvas>
         </div>
     );

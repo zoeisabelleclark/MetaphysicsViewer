@@ -1,4 +1,3 @@
-export type ViewMode = "whole" | "modes";
 export type AttributeMode = "extension" | "thought";
 
 export type ModeDatum = {
